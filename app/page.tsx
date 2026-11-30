@@ -10,8 +10,8 @@ export default async function Home() {
   const liveAuth = process.env.NEXT_PUBLIC_USE_SUPABASE === "true";
   if (liveAuth) {
     const supabase = await createClient();
-    const { data: { claims } } = await supabase.auth.getClaims();
-    if (!claims) redirect("/login");
+    const { data } = await supabase.auth.getClaims();
+    if (!data) redirect("/login");
   }
 
   const { monitors, listings, connected } = await getDashboardData();
